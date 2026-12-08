@@ -149,3 +149,27 @@ file, or `backend/data/app.db` to start fresh, whenever you like.
 - The Nano model has no native streaming, so captions trail speech by one segment.
 - PDF export needs Google Chrome or Chromium installed on the PC running the server.
 - The interviewer voice uses the browser's speech synthesis, so quality depends on your OS voices.
+
+## Terminal Aliases
+
+### Control Ascend from Any Terminal (Host Machine)
+
+Add the `ascend` alias to `~/.bashrc` so you can run `ascend start`, `ascend stop`, `ascend status`, and `ascend logs` from anywhere (`ascend start` also opens the app in your default browser):
+
+```bash
+echo "alias ascend='/datadisk/ASCEND/scripts/ascend.sh'" >> ~/.bashrc && source ~/.bashrc
+```
+
+### Open Ascend from Other Devices on the Same Wi-Fi
+
+**Ubuntu (Linux)** — add `ascend-open` to `~/.bashrc`:
+
+```bash
+echo 'alias ascend-open="xdg-open \"https://\$(ip -4 route get 1.1.1.1 | awk '\''{for(i=1;i<=NF;i++) if(\$i==\"src\") {print \$(i+1); exit}}'\''):8003\" >/dev/null 2>&1 &"' >> ~/.bashrc && source ~/.bashrc
+```
+
+**macOS** — add `ascend-open` to `~/.zshrc`:
+
+```bash
+echo 'alias ascend-open="open \"https://\$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1):8003\""' >> ~/.zshrc && source ~/.zshrc
+```

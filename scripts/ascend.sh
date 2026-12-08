@@ -122,6 +122,13 @@ stop_one() {
 
 # ---------------------------------------------------------------- commands
 
+open_browser() {
+  local url="$1"
+  if command -v xdg-open >/dev/null 2>&1; then
+    xdg-open "$url" >/dev/null 2>&1 &
+  fi
+}
+
 cmd_start() {
   echo "${B}Starting Ascend${N}"
   [[ -x "$UVICORN" ]] || die "Python environment missing. Run scripts/setup.sh first."
@@ -131,7 +138,7 @@ cmd_start() {
   command -v curl >/dev/null || die "curl is required (sudo apt install curl)"
 
   if running backend && running frontend; then
-    ok "already running"; cmd_status; return 0
+    ok "already running"; cmd_status; open_browser "https://localhost:$FRONTEND_PORT"; return 0
   fi
   # a half-running state is cleaned up first so start is always from a known place
   running backend && stop_one backend "$BACKEND_PORT" >/dev/null
@@ -199,6 +206,7 @@ cmd_start() {
   If other devices can't connect, allow the ports once:  ${B}sudo ufw allow $FRONTEND_PORT,$BACKEND_PORT/tcp${N}
 
 MSG
+  open_browser "https://localhost:$FRONTEND_PORT"
 }
 
 cmd_stop() {
