@@ -1,0 +1,157 @@
+/* Resume templates. Plain CSS so the page prints identically everywhere; always dark ink on white paper. */
+.rt {
+  --ink: #16191f; --ink-2: #2b3038; --ink-3: #565d69; --rule: #d6d9df;
+  --tint: color-mix(in srgb, var(--accent) 8%, #fff);
+  --side-w: 64mm;
+  box-sizing: border-box; background: #fff; color: var(--ink-2); padding: var(--pad);
+  font-family: var(--font); font-size: var(--fs); line-height: var(--lh);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; text-align: left;
+  font-feature-settings: "kern", "liga"; letter-spacing: 0; orphans: 2; widows: 2;
+}
+.rt *, .rt *::before, .rt *::after { box-sizing: border-box; }
+.rt a { color: inherit; text-decoration: none; }
+.rt h1, .rt h2, .rt p, .rt ul { margin: 0; padding: 0; font-weight: inherit; }
+
+/* header */
+.rt-name { font-family: var(--font-head); font-size: 2.2em; font-weight: 700; line-height: 1.08; letter-spacing: -0.012em; color: var(--ink); }
+.rt-headline { margin-top: 0.25em; font-size: 1.1em; color: var(--ink-3); }
+.rt-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2em 1.1em; margin-top: 0.6em; font-size: 0.9em; color: var(--ink-3); }
+.rt-c { display: inline-flex; align-items: center; gap: 0.38em; }
+.rt-sep { color: #9aa0aa; }
+.rt:not(.rt-icons) .rt-contact { gap: 0.2em 0.5em; }
+.rt:not(.rt-icons) .rt-c { gap: 0.5em; }
+.rt-ic { display: inline-flex; color: var(--accent); }
+.rt-ic svg { width: 0.95em; height: 0.95em; stroke-width: 2.2; }
+.rt-contact-v { flex-direction: column; align-items: flex-start; gap: 0.35em; margin-top: 0; word-break: break-word; }
+
+/* sections */
+.rt-sec { margin-top: calc(1em * var(--lh)); }
+.rt-h {
+  font-family: var(--font-head); font-size: 0.86em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--ink); margin-bottom: 0.5em; break-after: avoid; page-break-after: avoid;
+}
+.rt-h + .rt-body > .rt-item:first-child, .rt-h + .rt-body > .rt-p:first-child { break-before: avoid; }
+.rt-item { break-inside: avoid; page-break-inside: avoid; }
+.rt-item + .rt-item { margin-top: calc(0.75em * var(--lh)); }
+.rt-cert + .rt-cert { margin-top: 0.3em; }
+.rt-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; }
+.rt-row-l { min-width: 0; }
+.rt-row-r { flex-shrink: 0; font-size: 0.92em; color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rt-strong { font-weight: 650; color: var(--ink); }
+.rt-at { color: var(--ink-2); }
+.rt-tech { color: var(--ink-3); font-size: 0.94em; }
+.rt-sub { font-size: 0.92em; color: var(--ink-3); }
+.rt-p { text-wrap: pretty; }
+.rt-desc { margin-top: 0.1em; }
+.rt-ul { list-style: none; margin-top: 0.22em; }
+.rt-ul > li { display: grid; grid-template-columns: 1em 1fr; text-wrap: pretty; break-inside: avoid; }
+.rt-ul > li + li { margin-top: 0.14em; }
+.rt-dot { color: var(--ink-3); font-size: 0.9em; line-height: inherit; }
+.rt-skill + .rt-skill { margin-top: 0.18em; }
+
+/* ---------- Harvard: serif, centred, small caps, hairline rules ---------- */
+.rt-harvard .rt-head { text-align: center; }
+.rt-harvard .rt-name { font-size: 2.15em; font-weight: 650; letter-spacing: 0; }
+.rt-harvard .rt-headline { font-style: italic; }
+.rt-harvard .rt-contact { justify-content: center; margin-top: 0.45em; }
+.rt-harvard .rt-h { font-size: 0.9em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+  border-bottom: 0.75pt solid var(--accent); padding-bottom: 0.12em; margin-bottom: 0.45em; }
+.rt-harvard .rt-at { font-style: italic; }
+.rt-harvard .rt-sec { margin-top: calc(0.85em * var(--lh)); }
+
+/* ---------- Clean: left aligned, accent labels with a trailing hairline ---------- */
+.rt-clean .rt-headline { color: var(--accent); font-weight: 500; }
+.rt-clean .rt-h { display: flex; align-items: center; gap: 0.75em; color: var(--accent); font-size: 0.84em; }
+.rt-clean .rt-h::after { content: ""; flex: 1; height: 0.6pt; background: var(--rule); }
+.rt-clean .rt-dot { color: var(--accent); }
+.rt-clean .rt-sec { margin-top: calc(1.1em * var(--lh)); }
+
+/* ---------- Compact: dense, contact on the right, two-column skills ---------- */
+.rt-compact .rt-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 2em; padding-bottom: 0.55em; border-bottom: 1.2pt solid var(--accent); }
+.rt-compact .rt-name { font-size: 1.95em; }
+.rt-compact .rt-headline { color: var(--accent); font-weight: 500; font-size: 1.02em; }
+.rt-compact .rt-contact { flex-direction: column; align-items: flex-end; gap: 0.08em; margin-top: 0; text-align: right; font-size: 0.88em; }
+.rt-compact .rt-sep { display: none; }
+.rt-compact .rt-h { color: var(--accent); font-size: 0.82em; margin-bottom: 0.35em; border-bottom: 0.5pt solid var(--rule); padding-bottom: 0.12em; }
+.rt-compact .rt-sec { margin-top: calc(0.72em * var(--lh)); }
+.rt-compact .rt-skills { display: grid; grid-template-columns: 1fr 1fr; gap: 0.12em 1.6em; }
+.rt-compact .rt-skill + .rt-skill { margin-top: 0; }
+.rt-compact .rt-item + .rt-item { margin-top: calc(0.55em * var(--lh)); }
+.rt-compact .rt-cert + .rt-cert { margin-top: 0.2em; }
+.rt-compact .rt-ul > li + li { margin-top: 0.06em; }
+
+/* ---------- Elegant: serif name, letter-spaced titles, fine accent rule ---------- */
+.rt-elegant .rt-head { text-align: center; padding-bottom: 0.9em; }
+.rt-elegant .rt-head::after { content: ""; display: block; width: 14mm; height: 1.4pt; background: var(--accent); margin: 0.85em auto 0; }
+.rt-elegant .rt-name { font-weight: 500; font-size: 2.35em; letter-spacing: 0.02em; }
+.rt-elegant .rt-headline { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85em; margin-top: 0.5em; color: var(--ink-3); }
+.rt-elegant .rt-contact { justify-content: center; }
+.rt-elegant .rt-h { font-weight: 600; font-size: 0.84em; letter-spacing: 0.06em; color: var(--accent); text-align: left; margin-bottom: 0.55em; }
+.rt-elegant .rt-strong { font-family: var(--font-head); font-weight: 600; font-size: 1.04em; }
+.rt-elegant .rt-sec { margin-top: calc(1.15em * var(--lh)); }
+
+/* ---------- Sidebar: tinted left column (contact, skills, education) ---------- */
+.rt-sidebar { padding: 0; }
+.rt-sidebar .rt-grid { display: grid; grid-template-columns: var(--side-w) 1fr; grid-template-rows: auto 1fr; grid-template-areas: "side head" "side main"; min-height: inherit; }
+.rt-sidebar .rt-head { grid-area: head; padding: var(--pad) var(--pad) 0 8mm; }
+.rt-sidebar .rt-side { grid-area: side; }
+.rt-sidebar .rt-side { background: var(--tint); padding: var(--pad) 6.5mm var(--pad) 8mm; font-size: 0.93em; }
+.rt-sidebar .rt-main { grid-area: main; padding: 0 var(--pad) var(--pad) 8mm; min-width: 0; }
+.rt-sidebar .rt-side > .rt-sec:first-child { margin-top: 0.4em; }
+.rt-sidebar .rt-name { color: var(--accent); font-size: 2.1em; }
+.rt-sidebar .rt-h { color: var(--accent); font-size: 0.84em; border-bottom: 0.6pt solid color-mix(in srgb, var(--accent) 30%, #fff); padding-bottom: 0.15em; }
+.rt-sidebar .rt-side .rt-row { flex-direction: column; gap: 0; }
+.rt-sidebar .rt-side .rt-row-r { font-size: 0.9em; }
+.rt-sidebar .rt-side .rt-school { display: block; }
+.rt-sidebar .rt-side .rt-skill-g { display: block; }
+.rt-sidebar .rt-side .rt-skill + .rt-skill { margin-top: 0.45em; }
+.rt-sidebar .rt-dot { color: var(--accent); }
+/* in the side column entries stack, so the joining punctuation goes */
+.rt-side .rt-comma { display: none; }
+/* printing: the tint comes from the page background so it repeats on every page */
+.rt-print.rt-sidebar, .rt-print.rt-sidebar .rt-side { background: transparent; }
+
+/* ---------- Split: slim right column with a hairline divider ---------- */
+.rt-split .rt-head { padding-bottom: 0.8em; border-bottom: 0.75pt solid var(--rule); }
+.rt-split .rt-name { font-size: 2.25em; }
+.rt-split .rt-headline { color: var(--accent); font-weight: 700; }
+.rt-split .rt-grid { display: grid; grid-template-columns: 1fr 56mm; }
+.rt-split .rt-main { min-width: 0; padding-right: 6mm; }
+.rt-split .rt-side { border-left: 0.75pt solid var(--rule); padding-left: 6mm; font-size: 0.93em; }
+.rt-split .rt-h { color: var(--accent); font-size: 0.84em; }
+.rt-split .rt-side .rt-row { flex-direction: column; gap: 0; }
+.rt-split .rt-side .rt-school { display: block; }
+.rt-split .rt-side .rt-skill-g { display: block; }
+.rt-split .rt-side .rt-skill + .rt-skill { margin-top: 0.45em; }
+.rt-split .rt-dot { color: var(--accent); }
+
+/* ---------- Banner: full-bleed accent header ---------- */
+.rt-banner .rt-head {
+  background: var(--accent); color: #fff; margin: calc(var(--pad) * -1) calc(var(--pad) * -1) 0;
+  padding: calc(var(--pad) * 0.95) var(--pad) calc(var(--pad) * 0.75);
+}
+.rt-banner .rt-name { color: #fff; font-size: 2.4em; }
+.rt-banner .rt-headline { color: rgba(255, 255, 255, 0.86); }
+.rt-banner .rt-contact, .rt-banner .rt-ic, .rt-banner .rt-sep { color: rgba(255, 255, 255, 0.9); }
+.rt-banner .rt-h { color: var(--accent); border-bottom: 1pt solid var(--accent); padding-bottom: 0.15em; }
+.rt-banner .rt-head + .rt-sec { margin-top: 1.4em; }
+.rt-banner .rt-dot { color: var(--accent); }
+
+/* ---------- Monogram: initials badge and accent dividers ---------- */
+.rt-monogram .rt-mono-row { display: flex; align-items: center; gap: 1em; }
+.rt-monogram .rt-badge {
+  display: grid; place-items: center; flex-shrink: 0; width: 3.4em; height: 3.4em; border-radius: 50%;
+  background: var(--accent); color: #fff; font-family: var(--font-head); font-size: 1.15em; font-weight: 600; letter-spacing: 0.04em;
+}
+.rt-monogram .rt-name { font-weight: 600; font-size: 2.1em; }
+.rt-monogram .rt-headline { color: var(--accent); }
+.rt-monogram .rt-contact { margin-top: 0.85em; padding: 0.45em 0; border-top: 1.2pt solid var(--accent); border-bottom: 0.5pt solid var(--rule); }
+.rt-monogram .rt-h { display: flex; align-items: center; gap: 0.55em; font-family: var(--font-head); text-transform: none; font-size: 1.12em; font-weight: 600; letter-spacing: 0.01em; }
+.rt-monogram .rt-h::before { content: ""; width: 0.5em; height: 0.5em; background: var(--accent); transform: rotate(45deg); flex-shrink: 0; }
+.rt-monogram .rt-h::after { content: ""; flex: 1; height: 0.5pt; background: var(--rule); }
+.rt-monogram .rt-dot { color: var(--accent); }
+
+/* print: the page's bottom margin already gives the space, so no trailing padding (avoids a blank last page) */
+@media print {
+  .rt-print, .rt-print .rt-main, .rt-print .rt-side { padding-bottom: 0 !important; }
+}

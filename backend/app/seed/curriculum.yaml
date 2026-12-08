@@ -1,0 +1,511 @@
+# Learning curriculum: tracks -> modules -> topics.
+# `keywords` are lowercase phrases used to tag interview questions with topics when
+# no LLM enrichment is available (and as hints for the LLM enrichment step).
+
+tracks:
+  - id: python
+    title: Python Engineering
+    description: The language, its runtime, async, testing and building production APIs.
+    icon: code
+    color: sky
+    modules:
+      - id: python-core
+        title: Core language
+        topics:
+          - id: py-data-model
+            title: Data model, OOP & dunder methods
+            summary: Classes, inheritance, MRO, dunder methods, properties, dataclasses and metaclasses.
+            keywords: [dunder, "__new__", "__init__", metaclass, "@property", property setter, dataclass, inheritance, mro, encapsulation, getter, setter, oop, object-oriented, abstract class, "__slots__"]
+          - id: py-data-structures
+            title: Built-in data structures
+            summary: Lists, tuples, dicts, sets, their complexity and when to use which.
+            keywords: [dictionary, dict.get, list comprehension, tuple, mutable, immutable, hashable, defaultdict, counter, deque, "set ", shallow copy, deep copy]
+          - id: py-functions
+            title: Functions, closures, decorators & generators
+            summary: First-class functions, closures, decorators, iterators, generators and context managers.
+            keywords: [decorator, closure, generator, yield, iterator, lambda, context manager, "with statement", "*args", "**kwargs", functools, lru_cache]
+          - id: py-memory
+            title: Memory, GIL & performance
+            summary: Reference counting, garbage collection, the GIL and profiling Python code.
+            keywords: [gil, global interpreter lock, garbage collection, reference count, memory leak, profiling, cython, performance optimization in python]
+      - id: python-concurrency
+        title: Concurrency
+        topics:
+          - id: py-asyncio
+            title: asyncio & async/await
+            summary: Event loop, coroutines, tasks, gather, and async I/O patterns for LLM workloads.
+            keywords: [asyncio, async, await, coroutine, event loop, asyncio.gather, concurrent requests, non-blocking]
+          - id: py-threads-processes
+            title: Threads vs processes
+            summary: Threading, multiprocessing, concurrent.futures and choosing between them.
+            keywords: [threading, multiprocessing, thread pool, process pool, concurrent.futures, parallelism, cpu-bound, i/o-bound]
+      - id: python-production
+        title: Production Python
+        topics:
+          - id: py-fastapi
+            title: FastAPI & building APIs
+            summary: Routing, dependency injection, Pydantic validation, auth, streaming and error handling.
+            keywords: [fastapi, flask, django, endpoint, pydantic, rest api, uvicorn, middleware, dependency injection, api design, streaming response]
+          - id: py-testing
+            title: Testing & debugging
+            summary: pytest, fixtures, mocking, unit vs integration tests and debugging failing tests.
+            keywords: [unit test, pytest, integration test, mock, fixture, assertion, test case, debugging, failing test, tdd, test coverage]
+          - id: py-packaging
+            title: Packaging, typing & code quality
+            summary: Virtual envs, dependency management, type hints, linting and project structure.
+            keywords: [type hint, typing, mypy, virtual environment, poetry, pip, packaging, linting, code quality, solid principles, design pattern]
+          - id: py-data-libs
+            title: NumPy & pandas
+            summary: Vectorized computation, DataFrames, groupby, merges and when to move to Spark.
+            keywords: [numpy, pandas, dataframe, groupby, vectorization, broadcasting, polars]
+
+  - id: ml
+    title: Machine Learning Foundations
+    description: Core algorithms, evaluation, features and the statistics underneath.
+    icon: brain
+    color: emerald
+    modules:
+      - id: ml-basics
+        title: Fundamentals
+        topics:
+          - id: ml-learning-types
+            title: Supervised, unsupervised & reinforcement learning
+            summary: Problem framing, the ML workflow and choosing an approach.
+            keywords: [supervised, unsupervised, reinforcement learning, semi-supervised, classification vs regression, machine learning workflow]
+          - id: ml-bias-variance
+            title: Bias-variance, overfitting & regularization
+            summary: Generalization, under/overfitting, L1/L2, dropout and early stopping.
+            keywords: [overfitting, underfitting, bias-variance, bias variance, regularization, l1, l2, lasso, ridge, early stopping, generalization]
+          - id: ml-statistics
+            title: Probability & statistics for ML
+            summary: Distributions, hypothesis tests, A/B testing, confidence intervals and causal inference.
+            keywords: [probability, statistics, hypothesis test, p-value, a/b test, ab test, confidence interval, distribution, bayes, causal inference, statistical significance]
+      - id: ml-algorithms
+        title: Algorithms
+        topics:
+          - id: ml-linear-models
+            title: Linear & logistic regression
+            summary: Loss functions, gradient descent, interpretation and assumptions.
+            keywords: [linear regression, logistic regression, gradient descent, cost function, sigmoid, coefficients, multicollinearity]
+          - id: ml-trees-ensembles
+            title: Trees, random forests & boosting
+            summary: Decision trees, bagging, random forests, gradient boosting, XGBoost and LightGBM.
+            keywords: [decision tree, random forest, xgboost, lightgbm, catboost, gradient boosting, boosting, bagging, ensemble, ensembling]
+          - id: ml-classic-algos
+            title: SVM, kNN, Naive Bayes
+            summary: Margin-based, instance-based and probabilistic classifiers.
+            keywords: [svm, support vector, knn, k-nearest, naive bayes, kernel trick]
+          - id: ml-clustering
+            title: Clustering & dimensionality reduction
+            summary: k-means, DBSCAN, hierarchical clustering, PCA, t-SNE and UMAP.
+            keywords: [clustering, k-means, kmeans, dbscan, pca, principal component, dimensionality reduction, t-sne, umap, anomaly detection, isolation forest]
+          - id: ml-time-series
+            title: Time series & forecasting
+            summary: Stationarity, ARIMA, Prophet, feature engineering for forecasting and backtesting.
+            keywords: [time series, forecasting, arima, prophet, seasonality, stationarity, demand forecast, lstm forecasting]
+          - id: ml-recsys
+            title: Recommender systems
+            summary: Collaborative filtering, content-based, two-tower retrieval and ranking.
+            keywords: [recommendation, recommender, collaborative filtering, matrix factorization, ranking model, personalization]
+      - id: ml-practice
+        title: Applied ML
+        topics:
+          - id: ml-metrics
+            title: Evaluation metrics
+            summary: Precision, recall, F1, ROC-AUC, PR curves, calibration and regression metrics.
+            keywords: [precision, recall, f1, roc, auc, confusion matrix, accuracy, rmse, mae, mape, evaluation metric, false positive, false negative, threshold]
+          - id: ml-features
+            title: Feature engineering & data prep
+            summary: Encoding, scaling, missing values, leakage, imbalance and feature selection.
+            keywords: [feature engineering, feature selection, one-hot, encoding, scaling, normalization, missing values, imputation, data leakage, imbalanced, smote, outlier, tf-idf]
+          - id: ml-validation
+            title: Validation & hyperparameter tuning
+            summary: Train/val/test splits, cross-validation, grid/random/Bayesian search.
+            keywords: [cross-validation, cross validation, hyperparameter, grid search, optuna, train test split, k-fold, validation set]
+          - id: ml-explainability
+            title: Explainability & fairness
+            summary: SHAP, LIME, feature importance, bias detection and fairness metrics.
+            keywords: [shap, lime, explainability, interpretability, feature importance, fairness, model bias]
+
+  - id: dl
+    title: Deep Learning
+    description: Neural networks, training dynamics, CNNs, sequence models and transformers.
+    icon: network
+    color: amber
+    modules:
+      - id: dl-foundations
+        title: Foundations
+        topics:
+          - id: dl-neural-nets
+            title: Neural networks & backpropagation
+            summary: Perceptrons, activations, backprop, vanishing gradients and initialization.
+            keywords: [neural network, backpropagation, activation function, relu, vanishing gradient, exploding gradient, perceptron, deep learning]
+          - id: dl-training
+            title: Optimization & training tricks
+            summary: SGD, Adam, learning-rate schedules, batch norm, dropout, mixed precision.
+            keywords: [optimizer, adam, sgd, learning rate, batch normalization, layer norm, dropout, epoch, batch size, mixed precision, loss function, cross-entropy]
+          - id: dl-frameworks
+            title: PyTorch & TensorFlow
+            summary: Tensors, autograd, training loops and model serialization.
+            keywords: [pytorch, tensorflow, keras, autograd, tensor, onnx]
+      - id: dl-architectures
+        title: Architectures
+        topics:
+          - id: dl-cnn
+            title: CNNs & computer vision
+            summary: Convolutions, pooling, ResNet, detection/segmentation, OCR and vision transformers.
+            keywords: [cnn, convolution, computer vision, image classification, object detection, yolo, resnet, segmentation, ocr, vision transformer]
+          - id: dl-rnn
+            title: RNNs, LSTMs & sequence models
+            summary: Recurrence, gating, seq2seq and why attention replaced them.
+            keywords: [rnn, lstm, gru, recurrent, seq2seq, sequence model]
+          - id: dl-transformers
+            title: Transformers & attention
+            summary: Self-attention, multi-head attention, positional encoding, encoder vs decoder.
+            keywords: [transformer, attention, self-attention, multi-head, positional encoding, encoder-decoder, bert, encoder only, decoder only, kv cache]
+          - id: dl-nlp
+            title: Classic NLP & embeddings
+            summary: Tokenization, word2vec, text classification, NER and sentence embeddings.
+            keywords: [nlp, tokenization, tokenizer, word2vec, named entity, ner, text classification, sentiment, spacy, nltk, stemming, lemmatization]
+          - id: dl-speech-multimodal
+            title: Speech & multimodal models
+            summary: ASR, TTS, CLIP-style models and multimodal pipelines.
+            keywords: [speech-to-text, speech to text, asr, whisper, text-to-speech, tts, multimodal, clip, image captioning, audio]
+
+  - id: genai
+    title: Generative AI & LLMs
+    description: LLM internals, prompting, RAG, agents, fine-tuning, evaluation, guardrails and LLMOps.
+    icon: sparkles
+    color: violet
+    modules:
+      - id: genai-llm
+        title: LLM fundamentals
+        topics:
+          - id: llm-architecture
+            title: How LLMs work
+            summary: Pretraining, tokens, context windows, decoding, sampling parameters and scaling.
+            keywords: [large language model, llm architecture, pretraining, next token, context window, temperature, top-p, top-k, decoding, token limit, gpt, llama, mixture of experts, moe]
+          - id: llm-alignment
+            title: Instruction tuning & alignment
+            summary: SFT, RLHF, DPO, reward models and why chat models behave the way they do.
+            keywords: [rlhf, dpo, reward model, instruction tuning, alignment, preference optimization, constitutional]
+          - id: llm-model-selection
+            title: Model selection & routing
+            summary: Choosing between frontier, small and open models; routing by cost, latency and quality.
+            keywords: [model selection, model routing, which model, haiku, sonnet, opus, gemini, claude, gpt-4, open-source model, open source llm, small language model, slm, model choice]
+          - id: llm-inference
+            title: Inference optimization
+            summary: Quantization, KV cache, batching, speculative decoding, vLLM and serving latency.
+            keywords: [quantization, vllm, inference optimization, speculative decoding, continuous batching, latency optimization, throughput, tgi, gguf, distillation, int8, int4]
+      - id: genai-prompting
+        title: Prompting & structured output
+        topics:
+          - id: prompt-engineering
+            title: Prompt engineering
+            summary: Zero/few-shot, chain-of-thought, system prompts, prompt templates and versioning.
+            keywords: [prompt engineering, prompt, few-shot, zero-shot, chain of thought, chain-of-thought, system prompt, prompt template, prompt versioning, prompt chaining]
+          - id: structured-output
+            title: Structured output & function calling
+            summary: JSON mode, schemas, tool/function calling and output validation.
+            keywords: [structured output, json schema, function calling, tool calling, json output, output parser, pydantic output]
+      - id: genai-rag
+        title: Retrieval-augmented generation
+        topics:
+          - id: rag-fundamentals
+            title: RAG architecture
+            summary: Offline indexing vs online retrieval, when RAG beats long context, end-to-end design.
+            keywords: [rag, retrieval augmented, retrieval-augmented, rag pipeline, grounding, knowledge base, rag architecture]
+          - id: rag-chunking
+            title: Document parsing & chunking
+            summary: Parsing PDFs/tables/scans, chunk size and overlap, semantic and structure-aware chunking.
+            keywords: [chunking, chunk size, overlap, document parsing, pdf parsing, semantic chunking, text splitter, ingestion pipeline, document processing]
+          - id: rag-embeddings
+            title: Embeddings & vector databases
+            summary: Embedding models, similarity metrics, ANN indexes (HNSW, IVF), pgvector, Pinecone, OpenSearch.
+            keywords: [embedding, vector database, vector db, vector store, pinecone, pgvector, faiss, chroma, weaviate, milvus, qdrant, hnsw, cosine similarity, similarity search, ann]
+          - id: rag-retrieval
+            title: Retrieval, hybrid search & re-ranking
+            summary: BM25, hybrid search, metadata filters, query rewriting, re-rankers and multi-hop retrieval.
+            keywords: [bm25, hybrid search, re-rank, rerank, reranking, cross-encoder, metadata filter, query rewriting, top-k, retrieval quality, keyword search, semantic search, hyde]
+          - id: rag-advanced
+            title: Advanced RAG & knowledge graphs
+            summary: GraphRAG, agentic RAG, multimodal RAG, caching and long-context strategies.
+            keywords: [graphrag, graph rag, knowledge graph, ontology, agentic rag, multimodal rag, semantic cache, self-rag, corrective rag]
+      - id: genai-agents
+        title: Agents
+        topics:
+          - id: agents-fundamentals
+            title: Agent fundamentals
+            summary: What makes a system agentic, ReAct, planning, tool use and memory.
+            keywords: [agentic, ai agent, agents, react pattern, tool use, planning, autonomous agent, agent memory, chatbot vs agent]
+          - id: agents-frameworks
+            title: LangGraph, LangChain & frameworks
+            summary: Graph-based orchestration, state, checkpoints, LangChain, LlamaIndex, CrewAI, AutoGen.
+            keywords: [langgraph, langchain, llamaindex, llama index, crewai, autogen, semantic kernel, agent framework, state graph, bedrock agents]
+          - id: agents-multi
+            title: Multi-agent systems
+            summary: Supervisor/worker patterns, handoffs, coordination, failure modes and cost control.
+            keywords: [multi-agent, multi agent, supervisor agent, orchestrator agent, agent collaboration, handoff, triage agent]
+          - id: agents-mcp
+            title: MCP & tool integration
+            summary: Model Context Protocol, tool servers, A2A, and secure tool execution.
+            keywords: [mcp, model context protocol, mcp server, a2a, tool server, tool integration]
+          - id: agents-hitl
+            title: Human-in-the-loop & agent reliability
+            summary: Confidence thresholds, approvals, retries, idempotency and guarding agent actions.
+            keywords: [human-in-the-loop, human in the loop, human review, confidence score, confidence threshold, approval, escalation, fallback]
+      - id: genai-tuning
+        title: Fine-tuning
+        topics:
+          - id: finetuning-fundamentals
+            title: Fine-tuning vs RAG vs prompting
+            summary: When to fine-tune, data preparation, full fine-tuning and catastrophic forgetting.
+            keywords: [fine-tuning, fine tuning, finetuning, fine-tune, catastrophic forgetting, training data quality, supervised fine-tuning, sft]
+          - id: finetuning-peft
+            title: LoRA, QLoRA & PEFT
+            summary: Low-rank adapters, rank/alpha, quantized training and adapter serving.
+            keywords: [lora, qlora, peft, adapter, low-rank, parameter-efficient]
+      - id: genai-quality
+        title: Evaluation, safety & guardrails
+        topics:
+          - id: llm-evaluation
+            title: LLM & RAG evaluation
+            summary: Golden datasets, LLM-as-judge, RAGAS metrics, regression evals and online monitoring.
+            keywords: [evaluation, evaluate, llm-as-a-judge, llm as judge, ragas, faithfulness, golden dataset, eval harness, groundedness, answer relevance, benchmark, deepeval, trulens, regression eval]
+          - id: llm-hallucination
+            title: Hallucination mitigation
+            summary: Causes of hallucination, grounding, citations, verification and abstention.
+            keywords: [hallucination, hallucinate, hallucinating, citation, factual accuracy, grounding check]
+          - id: llm-guardrails
+            title: Guardrails & safety
+            summary: Input/output filters, prompt injection, jailbreaks, PII masking and content policy.
+            keywords: [guardrail, guardrails, prompt injection, jailbreak, pii, content moderation, toxicity, safety filter, nemo guardrails, red team]
+          - id: llm-governance
+            title: Responsible AI & governance
+            summary: Compliance, auditability, bias, copyright, HIPAA/GDPR and AI risk management.
+            keywords: [responsible ai, governance, compliance, hipaa, gdpr, audit, copyright, ai risk, regulatory, phi]
+      - id: genai-ops
+        title: LLMOps
+        topics:
+          - id: llmops-observability
+            title: LLM observability & tracing
+            summary: Tracing, token/cost tracking, LangSmith, Langfuse, latency budgets and alerts.
+            keywords: [langsmith, langfuse, tracing, observability, token usage, token cost, llm monitoring, trace]
+          - id: llmops-cost
+            title: Cost & latency optimization
+            summary: Token budgets, caching, batching, routing and streaming for UX.
+            keywords: [token budget, cost optimization, reduce cost, latency, caching, prompt caching, streaming, token consumption, cost per request]
+          - id: llm-platforms
+            title: Cloud LLM platforms
+            summary: Amazon Bedrock, Azure OpenAI, Vertex AI and provider APIs.
+            keywords: [bedrock, azure openai, vertex ai, openai api, sagemaker jumpstart, converse api, foundation model]
+
+  - id: mlops
+    title: MLOps, Cloud & Deployment
+    description: "Shipping models and AI services: containers, Kubernetes, CI/CD, cloud and monitoring."
+    icon: cloud
+    color: cyan
+    modules:
+      - id: mlops-lifecycle
+        title: ML lifecycle
+        topics:
+          - id: mlops-fundamentals
+            title: MLOps lifecycle & tooling
+            summary: Experiment tracking, model registry, pipelines, MLflow, Kubeflow and SageMaker.
+            keywords: [mlops, mlflow, kubeflow, model registry, experiment tracking, sagemaker, vertex pipelines, ml pipeline, feature store, airflow ml]
+          - id: mlops-serving
+            title: Model serving patterns
+            summary: Batch vs real-time inference, model servers, A/B and shadow deployments.
+            keywords: [model serving, real-time inference, batch inference, inference endpoint, triton, torchserve, bentoml, shadow deployment, online inference]
+          - id: mlops-monitoring
+            title: Monitoring & drift
+            summary: Data/concept drift, performance monitoring, alerting and retraining triggers.
+            keywords: [drift, data drift, concept drift, model monitoring, retraining, model degradation, model performance in production]
+      - id: mlops-infra
+        title: Infrastructure
+        topics:
+          - id: docker
+            title: Docker & containers
+            summary: Images, layers, multi-stage builds, registries and container security.
+            keywords: [docker, container, dockerfile, containerize, image registry, ecr, acr, docker compose]
+          - id: kubernetes
+            title: Kubernetes
+            summary: Pods, deployments, services, autoscaling, resource limits and EKS/AKS/GKE.
+            keywords: [kubernetes, k8s, eks, aks, gke, pod, helm, hpa, autoscaling, limitrange, namespace, deployment yaml, clusterip, ingress]
+          - id: cicd
+            title: CI/CD & release strategies
+            summary: Pipelines, environment promotion, blue-green, canary, rollbacks and IaC.
+            keywords: [ci/cd, cicd, pipeline, github actions, jenkins, azure devops, blue-green, canary, rollback, zero downtime, terraform, infrastructure as code, gitops, argo]
+          - id: observability
+            title: Observability & SRE
+            summary: Logs, metrics, traces, SLOs, P95 latency, incident response and debugging production.
+            keywords: [monitoring, logging, cloudwatch, prometheus, grafana, opentelemetry, p95, p99, slo, sla, alerting, incident, root cause, application insights, datadog]
+      - id: mlops-cloud
+        title: Cloud platforms
+        topics:
+          - id: aws
+            title: AWS for AI workloads
+            summary: Lambda, ECS/Fargate, S3, DynamoDB, SQS, Step Functions, API Gateway, IAM.
+            keywords: [aws, lambda, s3, dynamodb, sqs, sns, step functions, api gateway, fargate, ecs, iam, ec2, cloudformation, eventbridge, kinesis]
+          - id: azure
+            title: Azure for AI workloads
+            summary: Azure Functions, AKS, Key Vault, Entra ID, AI Search and Azure ML.
+            keywords: [azure, azure functions, key vault, entra, azure ai search, azure ml, cosmos db, app service, azure devops pipeline]
+          - id: gcp
+            title: GCP for AI workloads
+            summary: Cloud Run, GKE, BigQuery, Pub/Sub and Vertex AI.
+            keywords: [gcp, google cloud, cloud run, bigquery, pub/sub, pubsub, gke]
+          - id: serverless
+            title: Serverless & event-driven architecture
+            summary: Functions, queues, event buses, cold starts and long-running workflows.
+            keywords: [serverless, event-driven, event driven, cold start, message queue, async processing, webhook, kafka, rabbitmq]
+          - id: security
+            title: Security & identity
+            summary: OAuth2/OIDC, JWT, RBAC, secrets management, encryption and network security.
+            keywords: [oauth, openid, jwt, rbac, authentication, authorization, secrets management, encryption, tls, https, least privilege, vpc, security]
+
+  - id: sysdesign
+    title: System Design
+    description: Distributed systems fundamentals and designing ML / GenAI systems end to end.
+    icon: layers
+    color: rose
+    modules:
+      - id: sd-fundamentals
+        title: Fundamentals
+        topics:
+          - id: sd-scalability
+            title: Scalability & load balancing
+            summary: Horizontal vs vertical scaling, load balancers, stateless services and capacity planning.
+            keywords: [scalability, scale, load balancer, horizontal scaling, capacity planning, rps, qps, high availability, throughput]
+          - id: sd-caching
+            title: Caching
+            summary: Cache-aside, write-through, TTLs, invalidation, Redis and CDN.
+            keywords: [cache, caching, redis, memcached, cdn, ttl, cache invalidation]
+          - id: sd-databases
+            title: Databases & storage choices
+            summary: SQL vs NoSQL, indexing, replication, sharding, partitioning and consistency.
+            keywords: [sql vs nosql, nosql, sharding, shard, replication, partitioning, consistency, cap theorem, database choice, mongodb, cassandra, postgres]
+          - id: sd-messaging
+            title: Queues, streams & async workflows
+            summary: Kafka, SQS, pub/sub, idempotency, retries, dead-letter queues and exactly-once.
+            keywords: [idempotency, idempotent, dead letter, retry, exactly-once, duplicate events, back pressure, backpressure, queue, stream processing]
+          - id: sd-api-design
+            title: API design & rate limiting
+            summary: REST vs gRPC, pagination, versioning, rate limiting and API gateways.
+            keywords: [rate limiting, rate limit, rest vs grpc, grpc, api gateway, pagination, api versioning, throttling, token bucket]
+          - id: sd-reliability
+            title: Reliability & fault tolerance
+            summary: Timeouts, circuit breakers, graceful degradation, failover and disaster recovery.
+            keywords: [fault tolerance, circuit breaker, failover, disaster recovery, timeout, graceful degradation, resilience, redundancy]
+      - id: sd-ml
+        title: ML & GenAI system design
+        topics:
+          - id: sd-ml-systems
+            title: ML system design
+            summary: Framing, data pipelines, training, serving, feedback loops and metrics for ML products.
+            keywords: [ml system design, design a recommendation, fraud detection, ranking system, search engine, feature pipeline, feedback loop]
+          - id: sd-genai-systems
+            title: GenAI system design
+            summary: Designing chatbots, copilots, RAG platforms and agent platforms at scale.
+            keywords: [design a chatbot, copilot, design an ai, design a rag, genai platform, llm application, end-to-end architecture, high-level architecture, ai platform, system design]
+          - id: sd-debugging-scenarios
+            title: Debugging production AI systems
+            summary: Systematic triage of wrong answers, latency spikes, drift and failures across layers.
+            keywords: [how would you debug, systematically debug, troubleshoot, isolate, root cause, investigate, diagnose, incorrect answer, production issue]
+
+  - id: data
+    title: Data Engineering & SQL
+    description: SQL, data modeling, pipelines and big-data tooling.
+    icon: database
+    color: lime
+    modules:
+      - id: data-sql
+        title: SQL
+        topics:
+          - id: sql-queries
+            title: SQL querying
+            summary: Joins, aggregations, subqueries, CTEs and common interview patterns.
+            keywords: [sql, join, left join, group by, having, subquery, cte, query]
+          - id: sql-window
+            title: Window functions & advanced SQL
+            summary: ROW_NUMBER, RANK, LAG/LEAD, running totals and deduplication.
+            keywords: [window function, row_number, rank, dense_rank, lag, lead, partition by, deduplicate]
+          - id: sql-internals
+            title: Indexes, transactions & internals
+            summary: Indexing, query plans, ACID, isolation levels, DELETE vs TRUNCATE.
+            keywords: [index, indexing, acid, transaction, isolation level, truncate, query plan, normalization, stored procedure]
+      - id: data-pipelines
+        title: Pipelines & modeling
+        topics:
+          - id: data-modeling
+            title: Data modeling & warehousing
+            summary: Star schema, fact/dimension tables, data lakes, lakehouse, Snowflake and Databricks.
+            keywords: [data warehouse, fact table, dimension table, star schema, data lake, lakehouse, snowflake, databricks, redshift, data modeling]
+          - id: etl
+            title: ETL/ELT & orchestration
+            summary: Batch pipelines, Airflow, dbt, data quality and schema evolution.
+            keywords: [etl, elt, airflow, dbt, data pipeline, data quality, schema, ingestion, adf, data factory, glue]
+          - id: spark
+            title: Spark & big data
+            summary: PySpark, partitioning, shuffles, streaming and when to use distributed compute.
+            keywords: [spark, pyspark, hadoop, big data, distributed processing, partition, shuffle, kafka streaming, flink]
+
+  - id: dsa
+    title: Coding & DSA
+    description: Data structures, algorithms and live-coding patterns asked in interviews.
+    icon: binary
+    color: orange
+    modules:
+      - id: dsa-core
+        title: Core patterns
+        topics:
+          - id: dsa-arrays-strings
+            title: Arrays, strings & hashing
+            summary: Two pointers, sliding window, prefix sums and hash maps.
+            keywords: [array, string, two pointer, sliding window, hash map, hashmap, prefix sum, anagram, palindrome, non-repeating, subarray, sort colors]
+          - id: dsa-stacks-queues
+            title: Stacks, queues & heaps
+            summary: Monotonic stacks, bracket matching, priority queues and top-k.
+            keywords: [stack, queue, heap, priority queue, parentheses, brackets, top k, monotonic]
+          - id: dsa-trees-graphs
+            title: Trees & graphs
+            summary: DFS, BFS, binary trees, BSTs, shortest paths and topological sort.
+            keywords: [binary tree, tree, graph, dfs, bfs, depth-first, breadth-first, shortest path, dijkstra, a*, pathfinding, topological, linked list]
+          - id: dsa-dp
+            title: Recursion & dynamic programming
+            summary: Memoization, tabulation, backtracking and classic DP problems.
+            keywords: [dynamic programming, recursion, memoization, backtracking, knapsack, fibonacci, minimax, tic tac toe]
+          - id: dsa-complexity
+            title: Complexity analysis
+            summary: Big-O time and space, amortized analysis and trade-offs.
+            keywords: [time complexity, space complexity, big o, o(n), o(1), optimize the solution]
+          - id: dsa-oop-design
+            title: Object-oriented & low-level design
+            summary: Designing classes for live-coding tasks, SOLID and clean code under time pressure.
+            keywords: [low-level design, class design, live coding, implement a class, design a class, parking lot, game manager]
+
+  - id: behavioral
+    title: Behavioral & Storytelling
+    description: Telling your story, walking through projects and handling behavioral rounds.
+    icon: users
+    color: pink
+    modules:
+      - id: beh-story
+        title: Your story
+        topics:
+          - id: beh-intro
+            title: Tell me about yourself
+            summary: A crisp 90-second narrative of your background, impact and what you want next.
+            keywords: [tell me about yourself, introduce yourself, your background, walk me through your background, your experience, years of experience]
+          - id: beh-projects
+            title: Project deep dives
+            summary: Explaining a project's problem, architecture, your role, trade-offs and measurable impact.
+            keywords: [walk through your project, your project, you built, did you use, in your project, your system, your team, business impact, measurable impact]
+          - id: beh-star
+            title: Behavioral questions (STAR)
+            summary: Conflict, failure, deadlines, ownership and leadership stories using STAR.
+            keywords: [tell me about a time, conflict, deadline, challenge you faced, failure, disagreement, leadership, stakeholder, mentor, prioritize]
+          - id: beh-career
+            title: Career, motivation & logistics
+            summary: Why this role, career goals, notice period, flexibility and salary conversations.
+            keywords: [why do you want, career goals, where do you see, notice period, relocate, flexible to work, salary, why are you leaving, strengthen over the next]

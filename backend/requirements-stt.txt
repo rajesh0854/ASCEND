@@ -1,0 +1,6 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.6
+transformers[audio]>=5.0
+accelerate>=1.0
+librosa>=0.10
+sentencepiece

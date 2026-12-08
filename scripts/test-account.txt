@@ -1,0 +1,7 @@
+# Local test account (dev only)
+email: demo@ascend.test
+password: demo-1feKHMy9piFa
+
+# Browser test account (created via the signup form)
+email: browser@ascend.test
+password: ascend-browser-test-41
