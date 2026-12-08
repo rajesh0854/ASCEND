@@ -18,7 +18,7 @@ FRONTEND_PORT="${FRONTEND_PORT:-8003}"
 RUN="$ROOT/backend/data/run"
 LOGS="$ROOT/backend/data/logs"
 CERTS="$ROOT/backend/data/certs"
-UVICORN="$ROOT/backend/.venv/bin/uvicorn"
+PYTHON="$ROOT/backend/.venv/bin/python"
 VITE="$ROOT/frontend/node_modules/vite/bin/vite.js"
 mkdir -p "$RUN" "$LOGS" "$CERTS"
 
@@ -131,7 +131,7 @@ open_browser() {
 
 cmd_start() {
   echo "${B}Starting Ascend${N}"
-  [[ -x "$UVICORN" ]] || die "Python environment missing. Run scripts/setup.sh first."
+  [[ -x "$PYTHON" ]] || die "Python environment missing. Run scripts/setup.sh first."
   [[ -f "$VITE" ]] || die "Frontend packages missing. Run scripts/setup.sh first."
   command -v openssl >/dev/null || die "openssl is required (sudo apt install openssl)"
   command -v ss >/dev/null || die "ss is required (sudo apt install iproute2)"
@@ -172,7 +172,7 @@ cmd_start() {
 
   # backend: API (and a copy of the app, used by the PDF renderer)
   (cd "$ROOT" && COOKIE_SECURE=true PRINT_BASE_URL="https://127.0.0.1:$BACKEND_PORT" \
-    launch backend "$UVICORN" app.main:app --app-dir backend --host 0.0.0.0 --port "$BACKEND_PORT" \
+    launch backend "$PYTHON" -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port "$BACKEND_PORT" \
       --ssl-keyfile "$CERTS/key.pem" --ssl-certfile "$CERTS/cert.pem" --proxy-headers --forwarded-allow-ips 127.0.0.1)
   echo "  Starting backend on port $BACKEND_PORT …"
   wait_ready backend "https://127.0.0.1:$BACKEND_PORT/api/health" 120
