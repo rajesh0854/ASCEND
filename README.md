@@ -162,14 +162,18 @@ echo "alias ascend='/datadisk/ASCEND/scripts/ascend.sh'" >> ~/.bashrc && source 
 
 ### Open Ascend from Other Devices on the Same Wi-Fi
 
+Point the alias at the host machine's `.local` mDNS name (e.g., `ryzen.local`, or replace with the server IP shown by `ascend status`):
+
 **Ubuntu (Linux)** — add `ascend-open` to `~/.bashrc`:
 
 ```bash
-echo 'alias ascend-open="xdg-open \"https://\$(ip -4 route get 1.1.1.1 | awk '\''{for(i=1;i<=NF;i++) if(\$i==\"src\") {print \$(i+1); exit}}'\''):8003\" >/dev/null 2>&1 &"' >> ~/.bashrc && source ~/.bashrc
+echo 'alias ascend-open="xdg-open \"https://ryzen.local:8003\" >/dev/null 2>&1 &"' >> ~/.bashrc && source ~/.bashrc
 ```
 
 **macOS** — add `ascend-open` to `~/.zshrc`:
 
 ```bash
-echo 'alias ascend-open="open \"https://\$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1):8003\""' >> ~/.zshrc && source ~/.zshrc
+echo 'alias ascend-open="open \"https://ryzen.local:8003\""' >> ~/.zshrc && source ~/.zshrc
 ```
+
+> Note: On the first visit from another device, your browser will show a self-signed certificate warning (HTTPS is required for microphone and camera access on non-`localhost` origins). Choose **Advanced → Proceed**.
